@@ -19,6 +19,14 @@
 | `issue-planner.md`     | GitHub Issue を分析して実装計画を作成            |
 | `issue-implementer.md` | 計画ファイルに基づいて実装から PR 作成までを実行 |
 
+### Hooks
+
+| ファイル          | 説明                                                     |
+| ----------------- | -------------------------------------------------------- |
+| `notification.sh` | タスク完了や入力待ちの際に音とデスクトップ通知で知らせる |
+
+**依存関係**: Linux では pipewire (`pw-play` コマンド) と libnotify-bin (`notify-send` コマンド) がインストールされている必要があります。
+
 ## 開発フロー
 
 ```
@@ -85,7 +93,7 @@ Issue #42 の実装が完了したので、PRを作成してください
 
 ### 個人用の設定変更
 
-`~/.claude/settings.json` は Git 管理外なので、自由にカスタマイズできます。
+`~/.claude/settings.json` と `~/.claude/hooks/` は Git 管理外なので、自由にカスタマイズできます。
 
 ### チーム共有の設定変更
 

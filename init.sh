@@ -87,6 +87,18 @@ main() {
         fi
     done
 
+    # hooks ディレクトリの作成
+    mkdir -p "$TARGET_DIR/hooks"
+
+    # hooks ディレクトリのコピー（存在しない場合のみ）
+    log "Setting up hooks..."
+    for file in "$REPO_DIR/.claude/hooks"/*.sh; do
+        if [[ -f "$file" ]]; then
+            filename=$(basename "$file")
+            copy_if_not_exists "$file" "$TARGET_DIR/hooks/$filename"
+        fi
+    done
+
     # settings.json のコピー（存在しない場合のみ）
     log "Setting up settings.json..."
     copy_if_not_exists "$REPO_DIR/.claude/settings.json.template" "$TARGET_DIR/settings.json"
