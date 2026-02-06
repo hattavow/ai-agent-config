@@ -30,8 +30,10 @@
 ## 開発フロー
 
 ```
-GitHub Issue → 実装計画作成 → コード実装 → コードレビュー → PR作成
+GitHub Issue → Git Worktree作成 → 実装計画作成 → コード実装 → コードレビュー → PR作成
 ```
+
+**Git Worktree を活用**: 各 Issue ごとに独立したworktreeで作業することで、複数のタスクを並行して進めることができます。
 
 ## 基本的な使い方
 
@@ -41,7 +43,12 @@ GitHub Issue → 実装計画作成 → コード実装 → コードレビュ�
 /issue-planner https://github.com/owner/repo/issues/123
 ```
 
-Issue の内容を分析し、`.claude/plans/issue-123.md` に実装計画を生成します。
+以下を自動で実行します：
+
+- **Git Worktree の作成**: `../worktrees/{repo-name}/issue-123` に独立した作業環境を作成
+- **ブランチ作成**: `feature/issue-123` ブランチを作成
+- **Issue 分析**: Issue の内容を分析して実装計画を生成
+- **計画保存**: `.claude/plans/issue-123.md` に実装計画を保存（worktree上）
 
 ### 2. 計画に基づいて実装から PR 作成まで実行
 
@@ -49,28 +56,47 @@ Issue の内容を分析し、`.claude/plans/issue-123.md` に実装計画を生
 /issue-implementer .claude/plans/issue-123.md
 ```
 
+**注意**: 作成されたworktree内に移動して実行してください。
+
 サブエージェントを用いて、以下を自動で実行します：
 
-- ブランチ作成（`feature/issue-123`）
 - コード実装
 - コードレビュー
 - 修正（必要に応じて）
 - PR 作成
+
+### 3. (必要に応じて) Worktree のクリーンアップ
+
+Issueが完了したら、worktreeを削除できます：
+
+```bash
+# メインリポジトリに戻る
+cd /path/to/main/repo
+
+# worktreeを削除
+git worktree remove ../worktrees/{repo-name}/issue-123
+```
 
 ## 実践例
 
 ```
 あなた: /issue-planner https://github.com/myteam/myapp/issues/42
 
-Claude: Issue #42 を分析しています...
+Claude: Worktree を作成しています...
+        ../worktrees/myapp/issue-42 に移動しました
+        Issue #42 を分析しています...
         実装計画を作成しました。
         ファイル: .claude/plans/issue-42.md
 
+(worktreeに移動して)
 あなた: /issue-implementer .claude/plans/issue-42.md
 
 Claude: 実装を開始します...
         [実装 → レビュー → 修正 → PR作成]
         PR: https://github.com/myteam/myapp/pull/145
+
+(作業完了後、メインリポジトリで)
+あなた: git worktree remove ../worktrees/myapp/issue-42
 ```
 
 ## 個別エージェントの活用

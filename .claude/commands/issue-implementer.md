@@ -10,14 +10,10 @@ model: sonnet
 ## 前提条件
 
 - `/issue-planner` で作成された計画ファイル（`.claude/plans/issue-{番号}.md`）が存在すること
-- 引数として計画ファイルのパスを指定すること（例: `/issue-orchestrator .claude/plans/issue-123.md`）
-
-## ブランチ戦略
-
-- 新しいタスクごとにブランチを作成し、GitHub Issue 番号を含める（例: `feature/issue-123`）
-  - カレントディレクトリのリポジトリと別のリポジトリのイシューが指定された場合は、そのリポジトリ名もブランチ名に含める（例: `feature/issue-other-repo-456`）
-- 実装開始前に `main` ブランチから最新の変更を取り込む
-- `main` ブランチに直接コミットすることは許可されない
+- 引数として計画ファイルのパスを指定すること（例: `/issue-implementer .claude/plans/issue-123.md`）
+- **worktree上で実行されること**: `/issue-planner` で作成されたworktree内（`../worktrees/{repo-name}/issue-{number}`）で実行する必要があります
+  - worktreeは `feature/issue-{number}` ブランチ上で動作しています
+  - `main` ブランチの最新状態から分岐しています
 
 ## 手順
 
