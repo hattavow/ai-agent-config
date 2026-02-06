@@ -64,6 +64,7 @@
       "Bash(git fetch:*)",
       "Bash(gh pr:*)",
       "Bash(gh issue:*)",
+      "WebSearch",
       "WebFetch(domain:github.com)"
     ],
     "ask": [
