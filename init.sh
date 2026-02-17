@@ -101,7 +101,7 @@ main() {
 
     # settings.json のコピー（存在しない場合のみ）
     log "Setting up settings.json..."
-    copy_if_not_exists "$REPO_DIR/.claude/settings.json.template" "$TARGET_DIR/settings.json"
+    copy_if_not_exists "$REPO_DIR/.claude/settings.json" "$TARGET_DIR/settings.json"
 
     echo
     log "Setup completed successfully!"
