@@ -9,18 +9,6 @@ model: opus
 
 ## 手順
 
-### 0. Worktree を作成して移動する
-
-イシューの実装作業を行うための独立したworktreeを作成します：
-
-1. イシュー URL から Issue 番号を抽出してください
-2. 現在のリポジトリ名を取得してください
-3. `../worktrees/{repo-name}/issue-{number}` ディレクトリにworktreeを作成してください
-   - ブランチ名: `feature/issue-{number}`
-   - 基点ブランチ: `main`（最新の状態を取り込む）
-
-**重要**: この後の計画ファイル出力は、作成したworktree内に行います。
-
 ### 1. イシューの内容を取得する
 
 gh CLI を使用してイシューの内容を取得してください。
@@ -91,7 +79,18 @@ Explore サブエージェント（Task ツールで subagent_type=Explore）を
 - **Issue URL**: [URL]
 ```
 
-### 5. 計画ファイルを出力する
+### 5. Worktree を作成する
+
+イシューの実装作業を行うための独立したworktreeを作成します：
+
+1. イシュー URL から Issue 番号を抽出してください
+2. `../worktrees/{repo-name}/issue-{number}` ディレクトリにworktreeを作成してください
+   - ブランチ名: `feature/issue-{number}`
+   - 基点ブランチ: `main`（最新の状態を取り込む）
+
+**重要**: 後続の計画ファイル出力は、作成したworktree内に行います。
+
+### 6. 計画ファイルを出力する
 
 作成した実装計画をworktree内の以下のパスに保存してください：
 
@@ -103,6 +102,6 @@ Explore サブエージェント（Task ツールで subagent_type=Explore）を
 
 ディレクトリが存在しない場合は作成してください。
 
-### 6. ユーザーに完了を通知する
+### 7. ユーザーに完了を通知する
 
 計画ファイルのパスと概要をユーザーに伝えてください。
