@@ -48,12 +48,12 @@ GitHub Issue → Git Worktree作成 → 実装計画作成 → コード実装 �
 - **Git Worktree の作成**: `../worktrees/{repo-name}/issue-123` に独立した作業環境を作成
 - **ブランチ作成**: `feature/issue-123` ブランチを作成
 - **Issue 分析**: Issue の内容を分析して実装計画を生成
-- **計画保存**: `.claude/plans/issue-123.md` に実装計画を保存（worktree上）
+- **計画保存**: `plans/issue-123.md` に実装計画を保存（worktree上）
 
 ### 2. 計画に基づいて実装から PR 作成まで実行
 
 ```bash
-/issue-implementer .claude/plans/issue-123.md
+/issue-implementer plans/issue-123.md
 ```
 
 **注意**: 作成されたworktree内に移動して実行してください。
@@ -86,10 +86,10 @@ Claude: Worktree を作成しています...
         ../worktrees/myapp/issue-42 に移動しました
         Issue #42 を分析しています...
         実装計画を作成しました。
-        ファイル: .claude/plans/issue-42.md
+        ファイル: plans/issue-42.md
 
 (worktreeに移動して)
-あなた: /issue-implementer .claude/plans/issue-42.md
+あなた: /issue-implementer plans/issue-42.md
 
 Claude: 実装を開始します...
         [実装 → レビュー → 修正 → PR作成]

@@ -9,8 +9,8 @@ model: sonnet
 
 ## 前提条件
 
-- `/issue-planner` で作成された計画ファイル（`.claude/plans/issue-{番号}.md`）が存在すること
-- 引数として計画ファイルのパスを指定すること（例: `/issue-implementer .claude/plans/issue-123.md`）
+- `/issue-planner` で作成された計画ファイル（`plans/issue-{番号}.md`）が存在すること
+- 引数として計画ファイルのパスを指定すること（例: `/issue-implementer plans/issue-123.md`）
 - **worktree上で実行されること**: `/issue-planner` で作成されたworktree内（`../worktrees/{repo-name}/issue-{number}`）で実行する必要があります
   - worktreeは `feature/issue-{number}` ブランチ上で動作しています
   - `main` ブランチの最新状態から分岐しています

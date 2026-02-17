@@ -96,10 +96,10 @@ Explore サブエージェント（Task ツールで subagent_type=Explore）を
 作成した実装計画をworktree内の以下のパスに保存してください：
 
 ```
-../worktrees/{repo-name}/issue-{number}/.claude/plans/issue-{イシュー番号}.md
+../worktrees/{repo-name}/issue-{number}/plans/issue-{イシュー番号}.md
 ```
 
-例: `../worktrees/app/issue-123/.claude/plans/issue-123.md`
+例: `../worktrees/app/issue-123/plans/issue-123.md`
 
 ディレクトリが存在しない場合は作成してください。
 
