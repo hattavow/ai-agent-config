@@ -62,6 +62,8 @@
       "Bash(git log:*)",
       "Bash(git diff:*)",
       "Bash(git fetch:*)",
+      "Bash(git worktree add:*)",
+      "Bash(git worktree list:*)",
       "Bash(gh pr:*)",
       "Bash(gh issue:*)",
       "WebSearch",
