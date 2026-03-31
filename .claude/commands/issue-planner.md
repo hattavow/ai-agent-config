@@ -79,29 +79,18 @@ Explore サブエージェント（Task ツールで subagent_type=Explore）を
 - **Issue URL**: [URL]
 ```
 
-### 5. Worktree を作成する
+### 5. 計画ファイルを出力する
 
-イシューの実装作業を行うための独立したworktreeを作成します：
-
-1. イシュー URL から Issue 番号を抽出してください
-2. `../worktrees/{repo-name}/issue-{number}` ディレクトリにworktreeを作成してください
-   - ブランチ名: `feature/issue-{number}`
-   - 基点ブランチ: `main`（最新の状態を取り込む）
-
-**重要**: 後続の計画ファイル出力は、作成したworktree内に行います。
-
-### 6. 計画ファイルを出力する
-
-作成した実装計画をworktree内の以下のパスに保存してください：
+作成した実装計画を以下のパスに保存してください：
 
 ```
-../worktrees/{repo-name}/issue-{number}/plans/issue-{イシュー番号}.md
+plans/issue-{イシュー番号}.md
 ```
 
-例: `../worktrees/app/issue-123/plans/issue-123.md`
+例: `plans/issue-123.md`
 
 ディレクトリが存在しない場合は作成してください。
 
-### 7. ユーザーに完了を通知する
+### 6. ユーザーに完了を通知する
 
 計画ファイルのパスと概要をユーザーに伝えてください。

@@ -11,9 +11,8 @@ model: sonnet
 
 - `/issue-planner` で作成された計画ファイル（`plans/issue-{番号}.md`）が存在すること
 - 引数として計画ファイルのパスを指定すること（例: `/issue-implementer plans/issue-123.md`）
-- **worktree上で実行されること**: `/issue-planner` で作成されたworktree内（`../worktrees/{repo-name}/issue-{number}`）で実行する必要があります
-  - worktreeは `feature/issue-{number}` ブランチ上で動作しています
-  - `main` ブランチの最新状態から分岐しています
+- **worktree上で実行されること**: `claude --worktree`（`-w`）で起動した worktree 内で実行してください
+  - worktree は `main` ブランチの最新状態から分岐したブランチ上で動作している前提です
 
 ## 手順
 
