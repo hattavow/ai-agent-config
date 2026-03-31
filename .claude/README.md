@@ -30,7 +30,7 @@
 ## 開発フロー
 
 ```
-claude -w 起動 → GitHub Issue → 実装計画作成 → コード実装 → コードレビュー → PR作成
+claude --worktree で起動 → GitHub Issue → 実装計画作成 → コード実装 → コードレビュー → PR作成
 ```
 
 **Git Worktree を活用**: `claude --worktree`（`-w`）で起動することで、各 Issue ごとに独立した worktree 内で作業できます。複数のタスクを並行して進めることが可能です。
@@ -43,11 +43,15 @@ claude -w 起動 → GitHub Issue → 実装計画作成 → コード実装 →
 claude --worktree
 # または
 claude -w
+# worktree 名を指定することも可能
+claude --worktree issue-123
 ```
 
 Issue ごとに独立した worktree が自動で作成され、その中で Claude Code が起動します。
 
-### 2. Issue から計画を作成
+### 2. Issue から計画を作成（Plan mode で実行）
+
+Plan mode で起動してから実行してください：
 
 ```bash
 /issue-planner https://github.com/owner/repo/issues/123
@@ -58,9 +62,13 @@ Issue ごとに独立した worktree が自動で作成され、その中で Cla
 - **Issue 分析**: Issue の内容を分析して実装計画を生成
 - **計画保存**: `plans/issue-123.md` に実装計画を保存
 
-### 3. 計画に基づいて実装から PR 作成まで実行
+計画が承認されたら、コンテキストをクリアします：
 
-同じ worktree セッション内で実行してください：
+```bash
+/clear
+```
+
+### 3. 計画に基づいて実装から PR 作成まで実行
 
 ```bash
 /issue-implementer plans/issue-123.md
@@ -73,29 +81,29 @@ Issue ごとに独立した worktree が自動で作成され、その中で Cla
 - 修正（必要に応じて）
 - PR 作成
 
-### 4. (必要に応じて) Worktree のクリーンアップ
+### 4. Worktree のクリーンアップ
 
-Issue が完了したら、worktree セッションを終了後に削除できます：
+worktree セッションを終了すると、Claude が自動で処理します：
 
-```bash
-# worktree のパスを確認
-git worktree list
+- **変更なし**: worktree とブランチが自動削除されます
+- **変更・コミットあり**: 保持するか削除するかを確認されます（削除するとコミットされていない変更もすべて破棄されます）
 
-# worktree を削除
-git worktree remove <worktree-path>
-```
+セッション外で手動クリーンアップする場合は `git worktree remove <path>` を使用してください。
 
 ## 実践例
 
 ```
 あなた: claude -w
 
-(worktree 内で Claude Code が起動)
+(worktree 内で Claude Code が起動、Plan mode で実行)
 あなた: /issue-planner https://github.com/myteam/myapp/issues/42
 
 Claude: Issue #42 を分析しています...
         実装計画を作成しました。
         ファイル: plans/issue-42.md
+
+(計画を確認・承認後、コンテキストをクリア)
+あなた: /clear
 
 あなた: /issue-implementer plans/issue-42.md
 
@@ -103,9 +111,7 @@ Claude: 実装を開始します...
         [実装 → レビュー → 修正 → PR作成]
         PR: https://github.com/myteam/myapp/pull/145
 
-(作業完了後、worktree セッションを終了してクリーンアップ)
-あなた: git worktree list
-あなた: git worktree remove <worktree-path>
+(セッションを終了すると、Claude が worktree のクリーンアップを自動処理)
 ```
 
 ## 個別エージェントの活用

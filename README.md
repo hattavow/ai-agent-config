@@ -28,6 +28,8 @@
 - Claude Code がインストールされていること
   - https://code.claude.com/docs/ja/setup
 - `~/.claude` ディレクトリが存在すること
+- **[gh CLI](https://cli.github.com/)** がインストールされていること
+  - Claude による Issue の取得・PR 作成に使用します。インストール後、`gh auth login` で認証してください。
 
 #### インストール手順
 
