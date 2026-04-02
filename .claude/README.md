@@ -60,7 +60,7 @@ Plan mode で起動してから実行してください：
 以下を自動で実行します：
 
 - **Issue 分析**: Issue の内容を分析して実装計画を生成
-- **計画保存**: `plans/issue-123.md` に実装計画を保存
+- **計画保存**: `plans/*.md` に実装計画を保存
 
 計画が承認されたら、コンテキストをクリアします：
 
@@ -71,7 +71,7 @@ Plan mode で起動してから実行してください：
 ### 3. 計画に基づいて実装から PR 作成まで実行
 
 ```bash
-/issue-implementer plans/issue-123.md
+/issue-implementer plans/plan-file-name.md
 ```
 
 サブエージェントを用いて、以下を自動で実行します：
@@ -100,12 +100,12 @@ worktree セッションを終了すると、Claude が自動で処理します�
 
 Claude: Issue #42 を分析しています...
         実装計画を作成しました。
-        ファイル: plans/issue-42.md
+        ファイル: plans/plan-file-name.md
 
 (計画を確認・承認後、コンテキストをクリア)
 あなた: /clear
 
-あなた: /issue-implementer plans/issue-42.md
+あなた: /issue-implementer plans/plan-file-name.md
 
 Claude: 実装を開始します...
         [実装 → レビュー → 修正 → PR作成]
