@@ -1,6 +1,79 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(ls:*)",
+      "Bash(tree:*)",
+      "Bash(mv:*)",
+      "Bash(cp:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(echo:*)",
+      "Bash(basename:*)",
+      "Bash(npm:*)",
+      "Write(*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git pull:*)",
+      "Bash(git branch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git fetch:*)",
+      "Bash(git worktree add:*)",
+      "Bash(git worktree list:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh issue:*)",
+      "Bash(gh project item-add:*)",
+      "Bash(gh project item-edit:*)",
+      "Bash(gh project item-list:*)",
+      "Bash(gh project field-list:*)",
+      "Bash(gh project list:*)",
+      "Bash(gh label create:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "mcp__pencil"
+    ],
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(git reset:*)",
+      "Bash(git rebase:*)",
+      "Bash(rm -rf:*)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.dev)",
+      "Read(**/.env.prod)",
+      "Write(**/.env)",
+      "Write(**/.env.local)",
+      "Write(**/.env.dev)",
+      "Write(**/.env.prod)"
+    ],
+    "ask": [
+      "Bash(rm:*)",
+      "Bash(chmod:*)",
+      "Bash(wget:*)",
+      "Bash(curl:*)",
+      "Bash(git push:*)",
+      "Bash(git merge:*)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
   "model": "opusplan",
   "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path | select(endswith(\".js\") or endswith(\".ts\") or endswith(\".jsx\") or endswith(\".tsx\"))' | xargs -r prettier --write"
+          }
+        ]
+      }
+    ],
     "Notification": [
       {
         "matcher": "",
@@ -38,58 +111,8 @@
       }
     ]
   },
-  "permissions": {
-    "defaultMode": "acceptEdits",
-    "allow": [
-      "Bash(mkdir:*)",
-      "Bash(touch:*)",
-      "Bash(ls:*)",
-      "Bash(tree:*)",
-      "Bash(mv:*)",
-      "Bash(cp:*)",
-      "Bash(cat:*)",
-      "Bash(grep:*)",
-      "Bash(find:*)",
-      "Bash(echo:*)",
-      "Bash(npm:*)",
-      "Write(*)",
-      "Bash(git add:*)",
-      "Bash(git commit:*)",
-      "Bash(git pull:*)",
-      "Bash(git branch:*)",
-      "Bash(git checkout:*)",
-      "Bash(git status:*)",
-      "Bash(git log:*)",
-      "Bash(git diff:*)",
-      "Bash(git fetch:*)",
-      "Bash(git worktree add:*)",
-      "Bash(git worktree list:*)",
-      "Bash(gh pr:*)",
-      "Bash(gh issue:*)",
-      "WebSearch",
-      "WebFetch(domain:github.com)"
-    ],
-    "ask": [
-      "Bash(rm:*)",
-      "Bash(chmod:*)",
-      "Bash(wget:*)",
-      "Bash(curl:*)",
-      "Bash(git push:*)",
-      "Bash(git merge:*)"
-    ],
-    "deny": [
-      "Bash(sudo:*)",
-      "Bash(git reset:*)",
-      "Bash(git rebase:*)",
-      "Bash(rm -rf:*)",
-      "Read(**/.env)",
-      "Read(**/.env.local)",
-      "Read(**/.env.dev)",
-      "Read(**/.env.prod)",
-      "Write(**/.env)",
-      "Write(**/.env.local)",
-      "Write(**/.env.dev)",
-      "Write(**/.env.prod)"
-    ]
-  }
+  "plansDirectory": "./plans",
+  "skipDangerousModePermissionPrompt": true,
+  "voiceEnabled": false,
+  "agentPushNotifEnabled": true
 }
