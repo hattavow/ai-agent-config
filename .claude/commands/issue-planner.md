@@ -1,7 +1,6 @@
 ---
 description: Analyze the issue and create a detailed implementation plan.
 argument-hint: [issue URL]
-model: opus
 ---
 
 ユーザーから指定されたイシューの URL $ARGUMENTS に基づき、実装計画を作成します。

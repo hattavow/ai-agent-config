@@ -1,7 +1,6 @@
 ---
 description: Based on the provided plan file, orchestrate the implementation from coding to pull request creation.
 argument-hint: [plan file path]
-model: sonnet
 ---
 
 実装計画ファイル $ARGUMENTS に基づき、実装から PR 作成までをオーケストレーションします。
