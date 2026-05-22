@@ -33,7 +33,10 @@ code-review-feedback エージェント（Task ツールで subagent_type=code-r
 
 ### 5. プルリクエストを作成する
 
-pr-creator エージェント（Task ツールで subagent_type=pr-creator）を使用して、プルリクエストを作成してください。
+以下の優先順位に従って PR を作成してください：
+
+1. **プロジェクト固有の PR スキルを優先**: 現在のリポジトリの `.claude/skills/` に PR 作成に関するスキル（例: `pr-creator`, `create-pr` など）が存在する場合、そちらを優先して使用してください。
+2. **pr-creator スキルを使用**: プロジェクト固有のスキルが存在しない場合は、`pr-creator` スキルを使用してください。
 
 ### 6. 完了を通知する
 
