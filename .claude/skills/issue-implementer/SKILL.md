@@ -1,4 +1,5 @@
 ---
+name: issue-implementer
 description: Based on the provided plan file, orchestrate the implementation from coding to pull request creation.
 argument-hint: [plan file path]
 ---

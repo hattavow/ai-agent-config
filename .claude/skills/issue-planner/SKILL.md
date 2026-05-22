@@ -1,4 +1,5 @@
 ---
+name: issue-planner
 description: Analyze the issue and create a detailed implementation plan.
 argument-hint: [issue URL]
 ---

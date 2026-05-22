@@ -75,15 +75,15 @@ main() {
         fi
     done
 
-    # commands ディレクトリの作成
-    mkdir -p "$TARGET_DIR/commands"
+    # skills ディレクトリの作成
+    mkdir -p "$TARGET_DIR/skills"
 
-    # commands 内の各ファイルをシンボリックリンク
-    log "Setting up commands..."
-    for file in "$REPO_DIR/.claude/commands"/*.md; do
-        if [[ -f "$file" ]]; then
-            filename=$(basename "$file")
-            link_file "$file" "$TARGET_DIR/commands/$filename"
+    # skills 内の各ディレクトリをシンボリックリンク
+    log "Setting up skills..."
+    for dir in "$REPO_DIR/.claude/skills"/*/; do
+        if [[ -d "$dir" ]]; then
+            dirname=$(basename "$dir")
+            link_file "$dir" "$TARGET_DIR/skills/$dirname"
         fi
     done
 
