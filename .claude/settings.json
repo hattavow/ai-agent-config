@@ -34,8 +34,7 @@
       "Bash(gh project list:*)",
       "Bash(gh label create:*)",
       "WebSearch",
-      "WebFetch(domain:github.com)",
-      "mcp__pencil"
+      "WebFetch(domain:github.com)"
     ],
     "deny": [
       "Bash(sudo:*)",
@@ -59,9 +58,8 @@
       "Bash(git push:*)",
       "Bash(git merge:*)"
     ],
-    "defaultMode": "acceptEdits"
+    "defaultMode": "auto"
   },
-  "model": "opusplan",
   "hooks": {
     "PostToolUse": [
       {
@@ -111,8 +109,23 @@
       }
     ]
   },
+  "enabledPlugins": {
+    "skill-creator@claude-plugins-official": true,
+    "codex@openai-codex": true
+  },
+  "extraKnownMarketplaces": {
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      }
+    }
+  },
+  "effortLevel": "xhigh",
   "plansDirectory": "./plans",
   "skipDangerousModePermissionPrompt": true,
-  "voiceEnabled": false,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "voiceEnabled": false
 }
+
