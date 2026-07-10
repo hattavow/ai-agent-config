@@ -16,7 +16,7 @@
 
 | AI エージェント | ステータス | 設定ディレクトリ | 備考                              |
 | --------------- | ---------- | ---------------- | --------------------------------- |
-| Claude Code     | ✅ 対応中  | `.claude/`       | Agents, Commands, Settings を含む |
+| Claude Code     | ✅ 対応中  | `.claude/`       | Agents, Commands, Settings, CLAUDE.md を含む |
 | その他          | 🔜 予定    | -                | 他のエージェントツールも追加予定  |
 
 ## Claude Code

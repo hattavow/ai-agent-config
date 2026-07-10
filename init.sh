@@ -103,6 +103,10 @@ main() {
     log "Setting up settings.json..."
     copy_if_not_exists "$REPO_DIR/.claude/settings.json" "$TARGET_DIR/settings.json"
 
+    # CLAUDE.md のコピー（存在しない場合のみ）
+    log "Setting up CLAUDE.md..."
+    copy_if_not_exists "$REPO_DIR/.claude/CLAUDE.md" "$TARGET_DIR/CLAUDE.md"
+
     echo
     log "Setup completed successfully!"
     log "Next steps:"
