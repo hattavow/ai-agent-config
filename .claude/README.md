@@ -18,7 +18,7 @@
 | `issue-planner/`      | GitHub Issue を分析して実装計画を作成            |
 | `issue-implementer/`  | 計画ファイルに基づいて実装から PR 作成までを実行 |
 | `pr-creator/`         | プルリクエストを作成                             |
-| `unit-test-design/`   | 単体テストの設計方針（振る舞いベース・AAA・命名規則） |
+| `unit-test-design/`   | 単体テストの設計方針（振る舞いベース・古典派・AAA・命名規則） |
 
 ### 単体テスト設計方針 (`unit-test-design`)
 
