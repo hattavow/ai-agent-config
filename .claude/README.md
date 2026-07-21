@@ -1,6 +1,6 @@
 # Claude Code Development Workflow
 
-このリポジトリで管理している Claude Code のサブエージェントとコマンドを利用した開発フローについて説明します。
+このリポジトリで管理している Claude Code のサブエージェントとスキルを利用した開発フローについて説明します。
 
 ## 管理されているファイル
 
@@ -10,14 +10,21 @@
 | ---------------------------- | ---------------------------------------------- |
 | `code-review-feedback.md`    | コードレビューと改善提案を行うサブエージェント |
 | `implementation-executor.md` | 計画に基づいて実装を実行するサブエージェント   |
-| `pr-creator.md`              | プルリクエストを作成するサブエージェント       |
 
-### Commands (カスタムコマンド)
+### Skills (スキル)
 
-| ファイル               | 説明                                             |
-| ---------------------- | ------------------------------------------------ |
-| `issue-planner.md`     | GitHub Issue を分析して実装計画を作成            |
-| `issue-implementer.md` | 計画ファイルに基づいて実装から PR 作成までを実行 |
+| ディレクトリ          | 説明                                             |
+| --------------------- | ------------------------------------------------ |
+| `issue-planner/`      | GitHub Issue を分析して実装計画を作成            |
+| `issue-implementer/`  | 計画ファイルに基づいて実装から PR 作成までを実行 |
+| `pr-creator/`         | プルリクエストを作成                             |
+| `unit-test-design/`   | 単体テストの設計方針（振る舞いベース・古典派・AAA・命名規則） |
+
+### 単体テスト設計方針 (`unit-test-design`)
+
+単体テストのテストケースを設計・実装・レビューするときに参照するスキルです。`issue-planner` はテスト計画を作成する際にこのスキルを必ず参照します。
+
+このスキルは**単独でも呼び出されます**。`/issue-planner` を経由しない場面（既存テストのレビュー、テストの追加実装など）でも、テストを扱う作業であれば自動的に読み込まれます。方針を1箇所に置き、計画・実装・レビューのどの局面でも同じ物差しを使うことを意図しています。
 
 ### Hooks
 
@@ -138,7 +145,7 @@ Issue #42 の実装が完了したので、PRを作成してください
 
 ### チーム共有の設定変更
 
-Agents や Commands を更新する場合：
+Agents や Skills を更新する場合：
 
 1. このリポジトリで変更をコミット
 2. チームメンバーが `git pull` するだけで反映されます（シンボリックリンクのため）
@@ -150,7 +157,7 @@ Agents や Commands を更新する場合：
 ```bash
 # 手動でリンクを確認
 ls -la ~/.claude/agents/
-ls -la ~/.claude/commands/
+ls -la ~/.claude/skills/
 
 # リンクを再作成
 cd ~/workspace/crankoo/ai-agent-config
@@ -171,6 +178,7 @@ rm ~/.claude/agents/code-review-feedback.md
 
 ```bash
 # すべてのシンボリックリンクを削除してやり直し
-rm ~/.claude/agents/*.md ~/.claude/commands/*.md
+rm ~/.claude/agents/*.md
+rm -r ~/.claude/skills/*
 ./init.sh
 ```
