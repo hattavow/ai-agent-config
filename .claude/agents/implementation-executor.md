@@ -14,6 +14,7 @@ description: "Use this agent when you need to execute implementation based on a 
 
 1. 必要に応じて作業用ブランチを作成・切り替える（未作成の場合のみ）
 2. コーディング規約に従って実装する
+   - **テストコードを書く・変更するときは、必ず `unit-test-design` スキルを読み、その方針に従うこと**
 3. 変更範囲を見直し、必要に応じてリファクタリングを行う
 4. 必要に応じてドキュメントを更新する
 
