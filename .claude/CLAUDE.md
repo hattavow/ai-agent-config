@@ -32,4 +32,6 @@ Each artifact should carry a different kind of information:
 - **Commit log**: Why — why the change was made
 - **Code comments**: Why not — why an alternative was not chosen
 
-Keep code comments to "why not". The code itself explains the "how", so avoid step-by-step narration and comments that state the obvious.
+コメントは習慣ではなく例外です。原則として書きません。
+書くのは「なぜ他案を採らなかったか」だけ。1行、多くても2行。
+コードの言い換え、手順の実況（「// 1. バリデーション」）、変更内容の記録は禁止。
