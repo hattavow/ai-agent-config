@@ -15,6 +15,7 @@
 | ディレクトリ          | 説明                                             |
 | --------------------- | ------------------------------------------------ |
 | `issue-planner/`      | GitHub Issue を分析して実装計画を作成            |
+| `issue-spec-planner/` | 大きめの機能開発向け。仕様駆動で機能仕様書（実装計画を含む）を作成 |
 | `issue-implementer/`  | 計画ファイルに基づいて実装から PR 作成までを実行 |
 | `pr-creator/`         | プルリクエストを作成                             |
 | `unit-test-design/`   | 単体テストの設計方針（振る舞いベース・古典派・AAA・命名規則） |
@@ -96,6 +97,12 @@ Plan mode で起動してから実行してください：
 
 ```bash
 /issue-planner https://github.com/owner/repo/issues/123
+```
+
+大きめの機能開発（新しいユーザー向け振る舞い・権限・複数のユーザーストーリーを含むもの）では、仕様駆動の `issue-spec-planner` を使います。どちらを使うかは呼び出す人間が判断します。成果物はどちらも `issue-implementer` にそのまま渡せます。
+
+```bash
+/issue-spec-planner https://github.com/owner/repo/issues/123
 ```
 
 以下を自動で実行します：
